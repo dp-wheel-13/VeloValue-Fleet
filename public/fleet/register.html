@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0b">
+  <title>Create Fleet Account | VeloValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090a0b;
+      --surface: #17181a;
+      --gold: #eec74f;
+      --text: #f4f4f2;
+      --muted: #929398;
+      --border: rgba(255,255,255,.09);
+      --red: #e47b7b;
+      --green: #65b88a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 35px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(238,199,79,.075), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 570px;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--gold);
+      color: #111;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .brand-subtitle {
+      margin-top: 3px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .card {
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: rgba(25,26,28,.88);
+      box-shadow: 0 25px 70px rgba(0,0,0,.35);
+      backdrop-filter: blur(18px);
+    }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .intro {
+      margin-top: 10px;
+      margin-bottom: 27px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .section-title {
+      margin: 24px 0 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #c6c6c9;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      height: 45px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      background: #101113;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      transition: border-color .2s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: rgba(238,199,79,.65);
+    }
+
+    input::placeholder {
+      color: #66676c;
+    }
+
+    select {
+      color: #c6c6c9;
+    }
+
+    select option {
+      background: #17181a;
+    }
+
+    .password-note {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .submit-button {
+      width: 100%;
+      height: 48px;
+      margin-top: 27px;
+      border: none;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #111;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .submit-button:hover {
+      background: #f5d66e;
+      transform: translateY(-1px);
+    }
+
+    .submit-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .message.error {
+      display: block;
+      border: 1px solid rgba(228,123,123,.25);
+      background: rgba(228,123,123,.08);
+      color: var(--red);
+    }
+
+    .message.success {
+      display: block;
+      border: 1px solid rgba(101,184,138,.25);
+      background: rgba(101,184,138,.08);
+      color: var(--green);
+    }
+
+    .login-link {
+      margin-top: 23px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: #626368;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 24px 19px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div>
+        <div class="brand-name">VELOVALUE</div>
+        <div class="brand-subtitle">FLEET</div>
+      </div>
+    </div>
+
+    <section class="card">
+
+      <div class="eyebrow">Fleet intelligence platform</div>
+
+      <h1>Create your Fleet account</h1>
+
+      <p class="intro">
+        Register your organisation to manage vehicles, monitor costs
+        and access mobility intelligence.
+      </p>
+
+      <form id="registerForm" novalidate>
+
+        <div class="section-title">Account details</div>
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="name">Full name *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your full name"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="field full">
+            <label for="email">Business email *</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="name@company.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">Password *</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Minimum 10 characters"
+              autocomplete="new-password"
+              minlength="10"
+              required
+            >
+            <div class="password-note">Minimum 10 characters</div>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm password *</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Repeat password"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+        </div>
+
+        <div class="section-title">Organisation details</div>
+
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="organisationName">Organisation name *</label>
+            <input
+              type="text"
+              id="organisationName"
+              name="organisationName"
+              placeholder="Company or organisation name"
+              required
+            >
+          </div>
+
+          <div class="field full">
+            <label for="organisationType">Business type *</label>
+            <select id="organisationType" name="organisationType" required>
+              <option value="">Select business type</option>
+              <option value="rental">Car Rental</option>
+              <option value="corporate">Corporate / SME Fleet</option>
+              <option value="leasing">Leasing Company</option>
+              <option value="logistics">Logistics / Delivery Fleet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="legalName">Legal company name</label>
+            <input
+              type="text"
+              id="legalName"
+              name="legalName"
+              placeholder="Registered legal name"
+            >
+          </div>
+
+          <div class="field">
+            <label for="vatNumber">VAT number</label>
+            <input
+              type="text"
+              id="vatNumber"
+              name="vatNumber"
+              placeholder="VAT / Tax ID"
+            >
+          </div>
+
+          <div class="field full">
+            <label for="country">Country *</label>
+            <select id="country" name="country" required>
+              <option value="IT" selected>Italy</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+              <option value="ES">Spain</option>
+              <option value="NL">Netherlands</option>
+              <option value="BE">Belgium</option>
+              <option value="PL">Poland</option>
+              <option value="LT">Lithuania</option>
+              <option value="AT">Austria</option>
+              <option value="GB">United Kingdom</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button type="submit" class="submit-button" id="submitButton">
+          CREATE FLEET ACCOUNT
+        </button>
+
+        <div id="formMessage" class="message" role="alert"></div>
+
+      </form>
+
+      <div class="login-link">
+        Already have a Fleet account?
+        <a href="/fleet/login.html">Sign in</a>
+      </div>
+
+    </section>
+
+    <div class="footer">
+      VELOVALUE FLEET · MOBILITY INTELLIGENCE
+    </div>
+
+  </main>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const submitButton = document.getElementById("submitButton");
+    const formMessage = document.getElementById("formMessage");
+
+    function showMessage(message, type) {
+      formMessage.textContent = message;
+      formMessage.className = "message " + type;
+    }
+
+    registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      formMessage.className = "message";
+      formMessage.textContent = "";
+
+      if (!registerForm.checkValidity()) {
+        registerForm.reportValidity();
+        return;
+      }
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password.length < 10) {
+        showMessage("Password must contain at least 10 characters.", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("Passwords do not match.", "error");
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        password,
+        organisationName: document.getElementById("organisationName").value.trim(),
+        organisationType: document.getElementById("organisationType").value,
+        legalName: document.getElementById("legalName").value.trim(),
+        vatNumber: document.getElementById("vatNumber").value.trim(),
+        country: document.getElementById("country").value
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = "CREATING ACCOUNT...";
+
+      try {
+        const response = await fetch("/fleet/api/auth/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "same-origin",
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Registration failed.");
+        }
+
+        registerForm.reset();
+
+        showMessage(
+          "Your Fleet account and organisation have been registered. Your organisation is pending activation. You can sign in once your account is ready.",
+          "success"
+        );
+
+        submitButton.textContent = "ACCOUNT CREATED";
+
+      } catch (error) {
+        showMessage(error.message || "Unable to connect to the server.", "error");
+        submitButton.disabled = false;
+        submitButton.textContent = "CREATE FLEET ACCOUNT";
+      }
+    });
+  </script>
+
+</body>
+</html>

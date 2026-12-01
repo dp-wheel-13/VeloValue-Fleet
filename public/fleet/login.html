@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0b">
+  <title>Fleet Login | VeloValue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090a0b;
+      --gold: #eec74f;
+      --text: #f4f4f2;
+      --muted: #929398;
+      --border: rgba(255,255,255,.09);
+      --red: #e47b7b;
+      --green: #65b88a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 25px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(238,199,79,.075), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--gold);
+      color: #111;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .brand-subtitle {
+      margin-top: 3px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .card {
+      padding: 36px;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: rgba(25,26,28,.88);
+      box-shadow: 0 25px 70px rgba(0,0,0,.35);
+      backdrop-filter: blur(18px);
+    }
+
+    .eyebrow {
+      margin-bottom: 11px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .intro {
+      margin-top: 11px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #c6c6c9;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      height: 47px;
+      padding: 0 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      background: #101113;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    input:focus {
+      border-color: rgba(238,199,79,.65);
+    }
+
+    input::placeholder {
+      color: #66676c;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .show-password {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 47px;
+      padding: 0 13px;
+      border: none;
+      background: transparent;
+      color: var(--gold);
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .submit-button {
+      width: 100%;
+      height: 48px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #111;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .submit-button:hover {
+      background: #f5d66e;
+      transform: translateY(-1px);
+    }
+
+    .submit-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-top: 17px;
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .message.error {
+      display: block;
+      border: 1px solid rgba(228,123,123,.25);
+      background: rgba(228,123,123,.08);
+      color: var(--red);
+    }
+
+    .message.success {
+      display: block;
+      border: 1px solid rgba(101,184,138,.25);
+      background: rgba(101,184,138,.08);
+      color: var(--green);
+    }
+
+    .message.pending {
+      display: block;
+      border: 1px solid rgba(238,199,79,.25);
+      background: rgba(238,199,79,.08);
+      color: var(--gold);
+    }
+
+    .register-link {
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 24px;
+      color: #626368;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 27px 21px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div>
+        <div class="brand-name">VELOVALUE</div>
+        <div class="brand-subtitle">FLEET</div>
+      </div>
+    </div>
+
+    <section class="card">
+
+      <div class="eyebrow">Fleet intelligence platform</div>
+
+      <h1>Welcome back</h1>
+
+      <p class="intro">
+        Sign in to access your organisation's fleet management workspace.
+      </p>
+
+      <form id="loginForm" novalidate>
+
+        <div class="field">
+          <label for="email">Business email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@company.com"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              id="togglePassword"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="submit-button"
+          id="submitButton"
+        >
+          SIGN IN TO FLEET
+        </button>
+
+        <div
+          id="formMessage"
+          class="message"
+          role="alert"
+          aria-live="polite"
+        ></div>
+
+      </form>
+
+      <div class="register-link">
+        New to VeloValue Fleet?
+        <a href="/fleet/register.html">Create an account</a>
+      </div>
+
+    </section>
+
+    <div class="footer">
+      VELOVALUE FLEET · MOBILITY INTELLIGENCE
+    </div>
+
+  </main>
+  
+<script>
+  const loginForm = document.getElementById("loginForm");
+  const submitButton = document.getElementById("submitButton");
+  const formMessage = document.getElementById("formMessage");
+  const passwordInput = document.getElementById("password");
+  const togglePassword = document.getElementById("togglePassword");
+
+  function showMessage(message, type) {
+    formMessage.textContent = message;
+    formMessage.className = "message " + type;
+  }
+
+  togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    togglePassword.textContent = isPassword ? "Hide" : "Show";
+  });
+
+  function showOrganisationSelector(organisations) {
+    const activeOrganisations = organisations.filter(
+      org => org.canAccessDashboard === true
+    );
+
+    if (activeOrganisations.length === 0) {
+      showMessage(
+        "Your account is authenticated, but your organisation is awaiting activation. Operational access will become available once it is activated.",
+        "pending"
+      );
+      return;
+    }
+
+    if (activeOrganisations.length === 1) {
+      selectOrganisation(activeOrganisations[0]);
+      return;
+    }
+
+    formMessage.className = "message success";
+    formMessage.textContent = "";
+
+    const heading = document.createElement("div");
+    heading.textContent = "Select your organisation";
+    heading.style.fontWeight = "700";
+    heading.style.marginBottom = "12px";
+
+    const selector = document.createElement("select");
+    selector.style.width = "100%";
+    selector.style.padding = "12px";
+    selector.style.borderRadius = "8px";
+    selector.style.border = "1px solid rgba(238,199,79,.4)";
+    selector.style.background = "#101113";
+    selector.style.color = "#f4f4f2";
+    selector.style.marginBottom = "12px";
+
+    activeOrganisations.forEach(org => {
+      const option = document.createElement("option");
+      option.value = org.organisationId;
+      option.textContent = `${org.organisationName} - ${org.role}`;
+      selector.appendChild(option);
+    });
+
+    const continueButton = document.createElement("button");
+    continueButton.type = "button";
+    continueButton.textContent = "CONTINUE";
+    continueButton.style.width = "100%";
+    continueButton.style.padding = "12px";
+    continueButton.style.border = "none";
+    continueButton.style.borderRadius = "8px";
+    continueButton.style.background = "#eec74f";
+    continueButton.style.color = "#111";
+    continueButton.style.fontWeight = "800";
+    continueButton.style.cursor = "pointer";
+
+    continueButton.addEventListener("click", () => {
+      const selected = activeOrganisations.find(
+        org => org.organisationId === selector.value
+      );
+
+      if (selected) {
+        selectOrganisation(selected);
+      }
+    });
+
+    formMessage.appendChild(heading);
+    formMessage.appendChild(selector);
+    formMessage.appendChild(continueButton);
+  }
+
+  function selectOrganisation(org) {
+    sessionStorage.setItem(
+      "fleetOrganisationId",
+      org.organisationId
+    );
+
+    sessionStorage.setItem(
+      "fleetOrganisationName",
+      org.organisationName
+    );
+
+    sessionStorage.setItem(
+      "fleetOrganisationType",
+      org.organisationType
+    );
+
+    sessionStorage.setItem(
+      "fleetRole",
+      org.role
+    );
+
+    window.location.replace("/fleet/dashboard.html");
+  }
+
+  async function checkFleetAccess() {
+    const response = await fetch("/fleet/api/auth/me", {
+      credentials: "same-origin"
+    });
+
+    if (response.status === 401) {
+      return false;
+    }
+
+    if (!response.ok) {
+      throw new Error("Could not verify your Fleet account.");
+    }
+
+    const result = await response.json();
+
+    if (!result.success || !result.authenticated) {
+      return false;
+    }
+
+    const organisations = result.data?.organisations || [];
+
+    if (organisations.length === 0) {
+      showMessage(
+        "Your account has no active organisation membership. Please contact support.",
+        "error"
+      );
+      return true;
+    }
+
+    showOrganisationSelector(organisations);
+    return true;
+  }
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    formMessage.className = "message";
+    formMessage.textContent = "";
+
+    if (!loginForm.checkValidity()) {
+      loginForm.reportValidity();
+      return;
+    }
+
+    const payload = {
+      email: document.getElementById("email").value.trim(),
+      password: passwordInput.value
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = "AUTHENTICATING...";
+
+    try {
+      const response = await fetch("/fleet/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Login failed.");
+      }
+
+      showMessage(
+        "Login successful. Checking organisation access...",
+        "success"
+      );
+
+      const authenticated = await checkFleetAccess();
+
+      if (!authenticated) {
+        showMessage(
+          "Login succeeded, but organisation access could not be verified. Please try again.",
+          "error"
+        );
+      }
+
+    } catch (error) {
+      showMessage(
+        error.message || "Unable to connect to the server.",
+        "error"
+      );
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "SIGN IN TO FLEET";
+    }
+  });
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    try {
+      await checkFleetAccess();
+    } catch (error) {
+      console.error("[Fleet Login] Session check failed:", error);
+    }
+  });
+</script>
+
+</body>
+</html>
